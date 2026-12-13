@@ -185,16 +185,16 @@ def expected_inventory_class(dependency, portable, context):
     """Return one expected ID, or None if choosing an ID would guess the platform."""
     class_id = dependency["classId"]
     if context is None:
-        return None if portable and "windowsRawClassId" in dependency else class_id
+        return None if "windowsRawClassId" in dependency else class_id
     if context["platform"] != "windows":
         return class_id
     factory_bytes = context["encoding"] == "factory-bytes"
     # This conversion is its own inverse.
     swap = lambda value: canonical_class_id(value, "windows-x86_64")
+    if "windowsRawClassId" in dependency:
+        override = dependency["windowsRawClassId"]
+        return override if factory_bytes else swap(override)
     if portable:
-        if "windowsRawClassId" in dependency:
-            override = dependency["windowsRawClassId"]
-            return override if factory_bytes else swap(override)
         return swap(class_id) if factory_bytes else class_id
     return class_id if factory_bytes else swap(class_id)
 

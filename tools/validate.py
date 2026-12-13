@@ -737,7 +737,7 @@ def validate_dependency_declarations(document):
         if used != set(keys):
             label = "outline stages" if recipe["completeness"] == "outline" else "authored stages"
             raise InvalidPak(f"{label} and dependency declarations disagree: {recipe_key(recipe)}")
-        portable_keys, native_keys = set(), set()
+        portable_keys, native_keys, song_state_keys, other_native_keys = set(), set(), set(), set()
         plugin_keys = {item["key"] for item in recipe.get("dependencies", []) if item["kind"] == "plugin"}
         for stage in authored_stages(recipe):
             implementation = stage.get("implementation")
@@ -764,14 +764,20 @@ def validate_dependency_declarations(document):
                         portable_keys.add(declaration["key"])
                     else:
                         native_keys.add(declaration["key"])
+                        if (implementation["type"], implementation["version"]) == (SONG_STATE_TYPE, FLEXIBLE_SONG_STATE_VERSION):
+                            song_state_keys.add(declaration["key"])
+                        else:
+                            other_native_keys.add(declaration["key"])
                 if (implementation["type"] == "org.tonepak.cabinet-ir" and implementation["version"] in NORMALIZED_IR_VERSIONS
                         and declaration["wav"]["sampleRate"] != 48000):
                     raise InvalidPak("live cabinet IR requires a 48 kHz dependency")
 
         if portable_keys & native_keys:
             raise InvalidPak("portable and exact/native VST3 stages must use separate dependency keys")
-        if any("windowsRawClassId" in dep and dep["key"] not in portable_keys for dep in recipe.get("dependencies", [])):
-            raise InvalidPak("windowsRawClassId is only allowed on portable VST3 parameter dependencies")
+        explicit_platform_keys = portable_keys | (song_state_keys - other_native_keys)
+        if any("windowsRawClassId" in dep and dep["key"] not in explicit_platform_keys
+               for dep in recipe.get("dependencies", [])):
+            raise InvalidPak("windowsRawClassId requires a portable VST3 parameter or 0.2 song-state dependency")
 
 
 def materialize_stage(recipe, wire_stage, preset_values):

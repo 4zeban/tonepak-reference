@@ -58,7 +58,7 @@ def indexed_assets(document):
         for dep in recipe.get("dependencies", []):
             if dep["kind"] != "plugin":
                 continue
-            if dep["key"] in portable_keys:
+            if dep["key"] in portable_keys or "windowsRawClassId" in dep:
                 portable_requirements.append(dep)
             else:
                 requirements.update((dep["classId"], version) for version in

@@ -94,6 +94,32 @@ class MatchingParityTests(unittest.TestCase):
         self.assertEqual(narrow["reason"], "class-id-context-unknown")
         self.assertEqual(broad["identity"], {"status": "unknown", "reason": "class-id-context-unknown"})
 
+    def test_song_state_keeps_exact_version_and_never_guesses_platform(self):
+        raw = "AABBCCDDEEFF00112233445566778899"
+        dep = self.fixture(SONG, V2, windowsRawClassId=raw, acceptedVersions=["2.2.0"])
+        windows_raw = {"platform": "windows", "encoding": "factory-bytes"}
+        windows_guid = {"platform": "windows", "encoding": "canonical-guid"}
+        mac = {"platform": "macos", "encoding": "factory-bytes"}
+        for identifier, context, status in (
+            (raw, windows_raw, "met"),
+            ("DDCCBBAAFFEE11002233445566778899", windows_guid, "met"),
+            (dep["classId"], windows_guid, "unmet"),
+            (dep["classId"], mac, "met"),
+            (raw, mac, "unmet"),
+            (dep["classId"], None, "unknown"),
+        ):
+            with self.subTest(identifier=identifier, context=context):
+                narrow, broad = self.assess(identifier, dep["authoredVersion"], context=context)
+                self.assertEqual(narrow["status"], status)
+                self.assertEqual(broad["identity"]["status"], status)
+        narrow, broad = self.assess(raw, "2.2.0", context=windows_raw)
+        self.assertEqual(narrow["reason"], "authored-version-required")
+        self.assertEqual(broad["candidates"][0]["checks"]["version"]["status"], "unmet")
+
+    def test_old_song_state_does_not_accept_platform_override(self):
+        with self.assertRaisesRegex(spec.InvalidPak, "0.2 song-state dependency"):
+            self.fixture(SONG, V1, windowsRawClassId="AABBCCDDEEFF00112233445566778899")
+
     def test_portable_default_conversion_without_an_override(self):
         dep = self.fixture(LIVE_PARAMS, V2)
         narrow, broad = self.assess("67452301AB89EFCD0011223344556677", dep["authoredVersion"],

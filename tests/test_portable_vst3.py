@@ -45,6 +45,24 @@ class PortableVST3Tests(unittest.TestCase):
         self.assertEqual(stage["moduleSha256"], "0" * 64)
         self.assertEqual(stage["implementation"]["version"], "0.1-draft.1")
 
+    def test_song_state_bundle_uses_only_declared_windows_class(self):
+        document = self.document()
+        recipe, = document["recipes"]
+        implementation = recipe["stages"][0]["implementation"]
+        implementation["type"] = "org.tonepak.vst3-song-state"
+        dependency, = recipe["dependencies"]
+        dependency["windowsRawClassId"] = "AA" * 16
+        variant = dict(classId="AA" * 16, version="1.2", target="windows-x86_64",
+                       bundle="plugins/windows-x86_64/Gain.vst3",
+                       files=[dict(path="Contents/x86_64-win/Gain.vst3", bytes=1, fingerprint="sha256:" + "f" * 64)],
+                       notices=[dict(path="licenses/fixture.txt", bytes=1, fingerprint="sha256:" + "e" * 64)])
+        document["bundledVst3"] = [variant]
+        self.assertEqual(len(bundled_vst3.indexed_assets(document)), 2)
+        for class_id in (MAC, WINDOWS):
+            variant["classId"] = class_id
+            with self.assertRaisesRegex(ValueError, "uniquely match"):
+                bundled_vst3.indexed_assets(document)
+
     def test_portable_bundles_accept_canonical_identity_without_changing_raw_id(self):
         document = self.document()
         self.assertEqual(bundled_vst3.canonical_class_id(WINDOWS, "windows-x86_64"), MAC)
