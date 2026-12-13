@@ -1,0 +1,108 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:validation-depth",
+  "revision": "1",
+  "name": "Two Amps",
+  "curators": [],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:validation-depth-amp-a",
+      "revision": "1",
+      "name": "Fictional Amp A",
+      "toners": [],
+      "completeness": "complete",
+      "dependencies": [
+        {
+          "key": "amp",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp A",
+          "classId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "authoredVersion": "1.0"
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp",
+          "name": "Fictional Amp A",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.vst3-live-parameters",
+            "version": "0.2-draft.1",
+            "settings": {
+              "dependencyKey": "amp",
+              "initialState": "factory-default",
+              "parameters": [
+                {
+                  "id": 20,
+                  "normalizedValue": "0.75"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:38be9b0e290cb8046779185d624397462839434a70e0db8947daa7087fbf8cfa"
+    },
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:validation-depth-amp-b",
+      "revision": "1",
+      "name": "Fictional Amp B",
+      "toners": [],
+      "completeness": "complete",
+      "dependencies": [
+        {
+          "key": "amp",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp B",
+          "classId": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "authoredVersion": "1.0"
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp",
+          "name": "Fictional Amp B",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.vst3-live-parameters",
+            "version": "0.2-draft.1",
+            "settings": {
+              "dependencyKey": "amp",
+              "initialState": "factory-default",
+              "parameters": [
+                {
+                  "id": 20,
+                  "normalizedValue": "0.5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:10ba7269701bd641ff46d31ad70807968ec5ce1ebfdd31847b30436c9786948b"
+    }
+  ],
+  "tones": [
+    {
+      "id": "chorus",
+      "name": "Chorus",
+      "preferred": {
+        "id": "urn:example:recipe:validation-depth-amp-a",
+        "revision": "1",
+        "fingerprint": "sha256:38be9b0e290cb8046779185d624397462839434a70e0db8947daa7087fbf8cfa"
+      },
+      "fallbacks": [
+        {
+          "id": "urn:example:recipe:validation-depth-amp-b",
+          "revision": "1",
+          "fingerprint": "sha256:10ba7269701bd641ff46d31ad70807968ec5ce1ebfdd31847b30436c9786948b"
+        }
+      ]
+    }
+  ],
+  "fingerprint": "sha256:cb0887128a3fb96c1144fb5cddb7505bb5c45177d6a70f6d9facc72a5e9b69ce"
+}

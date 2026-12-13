@@ -1,0 +1,11 @@
+{
+  "specRevision": "bd83ddb9aaec870050e1c64b137aa422158f8dd7",
+  "schemas": {
+    "tonepak-directory-draft-1.schema.json": "b441c2a1bf4a840a7e0f7e574f473045790ef4243cb4a257a4c9c7d843a04422",
+    "tonepak-gain-preset-draft-1.schema.json": "a746515b8db9501c9cb665476132a208f5466ce0b4e98535d05f13c04ed6a11c",
+    "tonepak-manifest-draft-1.schema.json": "7ac28cba1869534c6e85325f61b7f5d5f42c699e077914dccf1eb1e1b727dd31",
+    "tonepak-plugin-compatibility-draft-1.schema.json": "f93fa99131aa2201ebd7ad56ee2c7a384a04d007f26bc715c887e493bc1b0036",
+    "tonepak-recipe-draft-1.schema.json": "7f061d0bcc78ac871830779504832df5f14c286c6e387ddc7abe4c5de895f7e1",
+    "tonepak-vst3-inventory-draft-1.schema.json": "64b9fe5281e4bbfd446337d0c8489d19ead2098137812849132dc7baba368254"
+  }
+}

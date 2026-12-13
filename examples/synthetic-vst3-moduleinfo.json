@@ -1,0 +1,11 @@
+{
+  "Name": "Example Processor",
+  "Classes": [
+    {
+      "CID": "0123456789ABCDEF0011223344556677",
+      "Category": "Audio Module Class",
+      "Name": "Example Processor",
+      "Version": "2.1.0"
+    }
+  ]
+}

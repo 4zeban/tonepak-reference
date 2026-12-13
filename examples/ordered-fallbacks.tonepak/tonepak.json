@@ -1,0 +1,207 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:ordered-fallbacks",
+  "revision": "first-edition",
+  "name": "Curator-ordered compatible fallbacks",
+  "curators": [
+    {
+      "name": "Sam"
+    }
+  ],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:fallback-amp-a",
+      "revision": "first-edition",
+      "name": "Fictional Amp A",
+      "toners": [
+        {
+          "name": "Jules"
+        }
+      ],
+      "completeness": "complete",
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp A",
+          "classId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp",
+          "name": "Amp A",
+          "roles": [
+            "amp"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.example.inventory-amp",
+            "version": "1",
+            "settings": {
+              "voicing": "fictional-a"
+            },
+            "fileKeys": [],
+            "dependencyKeys": [
+              "amp-plugin"
+            ]
+          }
+        }
+      ],
+      "fingerprint": "sha256:1c213f447cd52d72905e5edca7912e273d2e8d06603eef120d4d2c8220e73761"
+    },
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:fallback-amp-b",
+      "revision": "first-edition",
+      "name": "Fictional Amp B",
+      "toners": [
+        {
+          "name": "Mira"
+        }
+      ],
+      "completeness": "complete",
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp B",
+          "classId": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp",
+          "name": "Amp B",
+          "roles": [
+            "amp"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.example.inventory-amp",
+            "version": "1",
+            "settings": {
+              "voicing": "fictional-b"
+            },
+            "fileKeys": [],
+            "dependencyKeys": [
+              "amp-plugin"
+            ]
+          }
+        }
+      ],
+      "fingerprint": "sha256:127439b1d3826c523c424ae04471d3f83b0b6fec2a850b00939c39ff349e413e"
+    },
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:fallback-amp-c",
+      "revision": "first-edition",
+      "name": "Fictional Amp C",
+      "toners": [
+        {
+          "name": "Rowan"
+        }
+      ],
+      "completeness": "complete",
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp C",
+          "classId": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp",
+          "name": "Amp C",
+          "roles": [
+            "amp"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.example.inventory-amp",
+            "version": "1",
+            "settings": {
+              "voicing": "fictional-c"
+            },
+            "fileKeys": [],
+            "dependencyKeys": [
+              "amp-plugin"
+            ]
+          }
+        }
+      ],
+      "fingerprint": "sha256:aced78e772d55548fca653c9a5b43edb33dbc40c0725526a467097942bd1ddd5"
+    },
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:vocal-dry-gain",
+      "revision": "first-edition",
+      "name": "Independent Dry Gain",
+      "toners": [
+        {
+          "name": "Mira"
+        }
+      ],
+      "completeness": "complete",
+      "stages": [
+        {
+          "id": "dry-gain",
+          "name": "Unity gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": 0
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:87d87ae987212af0154d57ee4b062725b2fc2e58837e822e45a86c56e54d9c73"
+    }
+  ],
+  "tones": [
+    {
+      "id": "amp-tone",
+      "name": "Amp Tone",
+      "preferred": {
+        "id": "urn:example:recipe:fallback-amp-a",
+        "revision": "first-edition",
+        "fingerprint": "sha256:1c213f447cd52d72905e5edca7912e273d2e8d06603eef120d4d2c8220e73761"
+      },
+      "fallbacks": [
+        {
+          "id": "urn:example:recipe:fallback-amp-b",
+          "revision": "first-edition",
+          "fingerprint": "sha256:127439b1d3826c523c424ae04471d3f83b0b6fec2a850b00939c39ff349e413e"
+        },
+        {
+          "id": "urn:example:recipe:fallback-amp-c",
+          "revision": "first-edition",
+          "fingerprint": "sha256:aced78e772d55548fca653c9a5b43edb33dbc40c0725526a467097942bd1ddd5"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "urn:example:recipe:vocal-dry-gain",
+          "revision": "first-edition",
+          "fingerprint": "sha256:87d87ae987212af0154d57ee4b062725b2fc2e58837e822e45a86c56e54d9c73"
+        }
+      ],
+      "recommendation": "Prefer A; automatically substitute B then C only when declared compatibility is known. Dry gain is manual only."
+    }
+  ],
+  "fingerprint": "sha256:753e51a8773ffdd01dea12e1ac7084d492109df71b301378f163e9396f34c169"
+}

@@ -1,0 +1,53 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:lead-vocal",
+  "revision": "first-edition",
+  "name": "Lead Vocal Sketch",
+  "curators": [],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:lead-vocal",
+      "revision": "sketch-one",
+      "name": "Lead Vocal Effects",
+      "toners": [],
+      "completeness": "outline",
+      "stages": [
+        {
+          "id": "sibilance",
+          "name": "Tame sibilance",
+          "roles": [
+            "de-esser"
+          ]
+        },
+        {
+          "id": "dynamics",
+          "name": "Even out the vocal level",
+          "roles": [
+            "compressor"
+          ]
+        },
+        {
+          "id": "echo",
+          "name": "Add a short slapback echo",
+          "roles": [
+            "delay"
+          ]
+        }
+      ],
+      "fingerprint": "sha256:f135a8eb2e267e398429da8a3c073641b4b56cd9baed721a8af300d6145340de"
+    }
+  ],
+  "tones": [
+    {
+      "id": "lead-vocal",
+      "name": "Lead Vocal",
+      "preferred": {
+        "id": "urn:example:recipe:lead-vocal",
+        "revision": "sketch-one",
+        "fingerprint": "sha256:f135a8eb2e267e398429da8a3c073641b4b56cd9baed721a8af300d6145340de"
+      }
+    }
+  ],
+  "fingerprint": "sha256:c35e61b42806773518f316fc115ecbe0c201ca9741b8330a1ee28beac6be2e10"
+}

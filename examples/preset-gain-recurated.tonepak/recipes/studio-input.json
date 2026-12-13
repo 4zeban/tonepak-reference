@@ -1,0 +1,36 @@
+{
+  "kind": "recipe",
+  "id": "urn:example:recipe:studio-input",
+  "revision": "first-edition",
+  "name": "Studio Input",
+  "toners": [
+    {
+      "name": "Jules"
+    }
+  ],
+  "completeness": "complete",
+  "files": [
+    {
+      "key": "input-preset",
+      "fingerprint": "sha256:186632ccf11553ef3886b23552310408c361c59e94bb3b5d54f7321da285b5bf"
+    }
+  ],
+  "stages": [
+    {
+      "id": "input-gain",
+      "name": "Authored preset gain",
+      "roles": [
+        "gain"
+      ],
+      "bypass": false,
+      "implementation": {
+        "type": "org.tonepak.gain-preset",
+        "version": "0.1-draft.1",
+        "settings": {
+          "presetKey": "input-preset"
+        }
+      }
+    }
+  ],
+  "fingerprint": "sha256:5459a20e61c24175ac365fed7fa2fb385d4a006b7526a365904e8ed07693b495"
+}

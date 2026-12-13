@@ -1,0 +1,194 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:manual-alternatives",
+  "revision": "first-edition",
+  "name": "Manual amp choices",
+  "curators": [
+    {
+      "name": "Rowan"
+    }
+  ],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:amp-a",
+      "revision": "first-edition",
+      "name": "Original Amp A",
+      "toners": [
+        {
+          "name": "Jules"
+        }
+      ],
+      "completeness": "complete",
+      "files": [
+        {
+          "key": "amp-preset",
+          "bytes": 93,
+          "fingerprint": "sha256:168cf24e5fe794dcd1bca36f2dfcac646300368bf62c65fa4a839b44072bfd4b"
+        }
+      ],
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp A",
+          "classId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "stages": [
+        {
+          "id": "input-gain",
+          "name": "Input Gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": -3000
+            }
+          }
+        },
+        {
+          "id": "amp",
+          "name": "Fictional Amp A",
+          "roles": [
+            "amp"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.example.amp-a",
+            "version": "1",
+            "settings": {
+              "presetKey": "amp-preset",
+              "warmthMillionths": 700000
+            },
+            "fileKeys": [
+              "amp-preset"
+            ],
+            "dependencyKeys": [
+              "amp-plugin"
+            ]
+          }
+        },
+        {
+          "id": "output-gain",
+          "name": "Output Gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": -6000
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:4661f07a4bb9a6a89abf933e1d707ad9812368b59ea5c8711839524d2b75474b"
+    },
+    {
+      "kind": "adaptation",
+      "id": "urn:example:recipe:amp-b-swap",
+      "revision": "first-edition",
+      "name": "Replace with Amp B",
+      "toners": [
+        {
+          "name": "Mira"
+        }
+      ],
+      "completeness": "complete",
+      "base": {
+        "id": "urn:example:recipe:amp-a",
+        "revision": "first-edition",
+        "fingerprint": "sha256:4661f07a4bb9a6a89abf933e1d707ad9812368b59ea5c8711839524d2b75474b"
+      },
+      "files": [
+        {
+          "key": "amp-preset",
+          "bytes": 90,
+          "fingerprint": "sha256:4a21d9133d55b6226b20e9783bd62618fff2f6cb9a697e4c0cb17ec495acb528"
+        }
+      ],
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp B",
+          "classId": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "edits": [
+        {
+          "op": "replace-stage",
+          "stageId": "amp",
+          "stage": {
+            "id": "amp",
+            "name": "Fictional Amp B",
+            "roles": [
+              "amp"
+            ],
+            "bypass": false,
+            "implementation": {
+              "type": "org.example.amp-b",
+              "version": "1",
+              "settings": {
+                "presetKey": "amp-preset"
+              },
+              "fileKeys": [
+                "amp-preset"
+              ],
+              "dependencyKeys": [
+                "amp-plugin"
+              ]
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:a78cfe9f69657d44f053d03873be36a9927245f7327d46ff80179f7ffcab41b4"
+    }
+  ],
+  "tones": [
+    {
+      "id": "amp-tone",
+      "name": "Amp Tone",
+      "preferred": {
+        "id": "urn:example:recipe:amp-a",
+        "revision": "first-edition",
+        "fingerprint": "sha256:4661f07a4bb9a6a89abf933e1d707ad9812368b59ea5c8711839524d2b75474b"
+      },
+      "alternatives": [
+        {
+          "id": "urn:example:recipe:amp-b-swap",
+          "revision": "first-edition",
+          "fingerprint": "sha256:a78cfe9f69657d44f053d03873be36a9927245f7327d46ff80179f7ffcab41b4"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "recipe": {
+        "id": "urn:example:recipe:amp-a",
+        "revision": "first-edition",
+        "fingerprint": "sha256:4661f07a4bb9a6a89abf933e1d707ad9812368b59ea5c8711839524d2b75474b"
+      },
+      "key": "amp-preset",
+      "path": "presets/amp-a.json"
+    },
+    {
+      "recipe": {
+        "id": "urn:example:recipe:amp-b-swap",
+        "revision": "first-edition",
+        "fingerprint": "sha256:a78cfe9f69657d44f053d03873be36a9927245f7327d46ff80179f7ffcab41b4"
+      },
+      "key": "amp-preset",
+      "path": "presets/amp-b.json"
+    }
+  ],
+  "fingerprint": "sha256:d014efa3bdd4c27220a970912edadc5573490f155afd046506710660aa505f55"
+}

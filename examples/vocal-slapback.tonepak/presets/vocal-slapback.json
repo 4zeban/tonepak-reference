@@ -1,0 +1,9 @@
+{
+  "format": "example-vocal-slapback-preset-1",
+  "sampleRateHz": 48000,
+  "delayFrames": 4320,
+  "dryGainMilliDb": 0,
+  "echoGainMilliDb": -12000,
+  "feedbackMillionths": 0,
+  "channelMode": "independent"
+}

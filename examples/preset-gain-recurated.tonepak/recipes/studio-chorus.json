@@ -1,0 +1,26 @@
+{
+  "kind": "adaptation",
+  "id": "urn:example:recipe:studio-chorus",
+  "revision": "first-edition",
+  "name": "Studio Chorus",
+  "toners": [
+    {
+      "name": "Mira"
+    }
+  ],
+  "completeness": "complete",
+  "base": {
+    "id": "urn:example:recipe:studio-input",
+    "revision": "first-edition",
+    "fingerprint": "sha256:5459a20e61c24175ac365fed7fa2fb385d4a006b7526a365904e8ed07693b495"
+  },
+  "edits": [
+    {
+      "op": "set-parameter",
+      "stageId": "input-gain",
+      "parameter": "gainMilliDb",
+      "value": -3000
+    }
+  ],
+  "fingerprint": "sha256:919fc51ffd08c3ab5d9b00bb305855f9d083336ae8249ea0d5b2c0130a5bcff3"
+}

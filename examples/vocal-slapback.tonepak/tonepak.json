@@ -1,0 +1,122 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:vocal-slapback",
+  "revision": "first-edition",
+  "name": "Vocal Slapback Exchange",
+  "curators": [
+    {
+      "name": "Sam"
+    }
+  ],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:vocal-slapback",
+      "revision": "first-edition",
+      "name": "Lead Vocal Slapback",
+      "toners": [
+        {
+          "name": "Jules"
+        }
+      ],
+      "completeness": "complete",
+      "files": [
+        {
+          "key": "slap-preset",
+          "bytes": 209,
+          "fingerprint": "sha256:5090456e33584f7a0e58b0022c3bce0505c18a46f1ba77a1f59d1a03db999f46"
+        }
+      ],
+      "stages": [
+        {
+          "id": "vocal-echo",
+          "name": "Short vocal slapback",
+          "roles": [
+            "delay",
+            "vocal"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.example.vocal-slapback",
+            "version": "1",
+            "settings": {
+              "presetKey": "slap-preset",
+              "presentation": {
+                "label": "Tight vocal slap",
+                "tags": [
+                  "vocal",
+                  "single-echo"
+                ],
+                "showTail": true
+              }
+            },
+            "fileKeys": [
+              "slap-preset"
+            ],
+            "dependencyKeys": []
+          }
+        }
+      ],
+      "fingerprint": "sha256:e979a280adcbf57d3a5ebfc4a1477ffee83c9b99ca578ea1c4e0c864ab85ff45"
+    },
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:vocal-dry-gain",
+      "revision": "first-edition",
+      "name": "Independent Dry Gain",
+      "toners": [
+        {
+          "name": "Mira"
+        }
+      ],
+      "completeness": "complete",
+      "stages": [
+        {
+          "id": "dry-gain",
+          "name": "Unity gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": 0
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:87d87ae987212af0154d57ee4b062725b2fc2e58837e822e45a86c56e54d9c73"
+    }
+  ],
+  "tones": [
+    {
+      "id": "vocal",
+      "name": "Vocal Slapback",
+      "preferred": {
+        "id": "urn:example:recipe:vocal-slapback",
+        "revision": "first-edition",
+        "fingerprint": "sha256:e979a280adcbf57d3a5ebfc4a1477ffee83c9b99ca578ea1c4e0c864ab85ff45"
+      }
+    },
+    {
+      "id": "dry",
+      "name": "Dry",
+      "preferred": {
+        "id": "urn:example:recipe:vocal-dry-gain",
+        "revision": "first-edition",
+        "fingerprint": "sha256:87d87ae987212af0154d57ee4b062725b2fc2e58837e822e45a86c56e54d9c73"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "recipe": {
+        "id": "urn:example:recipe:vocal-slapback",
+        "revision": "first-edition",
+        "fingerprint": "sha256:e979a280adcbf57d3a5ebfc4a1477ffee83c9b99ca578ea1c4e0c864ab85ff45"
+      },
+      "key": "slap-preset",
+      "path": "presets/vocal-slapback.json"
+    }
+  ],
+  "fingerprint": "sha256:197d3ace56ec1088d9fad35cd933ccd0ce788f4e1ecd2ea8fd0f458e7cf0bf22"
+}

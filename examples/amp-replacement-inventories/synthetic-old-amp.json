@@ -1,0 +1,11 @@
+{
+  "format": "tonepak-vst3-inventory-draft-1",
+  "entries": [
+    {
+      "classId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "version": "1.0.0",
+      "verified": true,
+      "source": "factory-class-info"
+    }
+  ]
+}

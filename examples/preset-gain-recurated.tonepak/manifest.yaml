@@ -1,0 +1,26 @@
+id: urn:example:pak:preset-gain-recurated
+revision: first-edition
+name: Another Curator’s Preset Collection
+curators:
+- name: Rowan
+recipes:
+- recipes/studio-input.json
+- recipes/studio-chorus.json
+tones:
+- id: chorus
+  name: Chorus Lift
+  preferred:
+    id: urn:example:recipe:studio-chorus
+    revision: first-edition
+    fingerprint: sha256:919fc51ffd08c3ab5d9b00bb305855f9d083336ae8249ea0d5b2c0130a5bcff3
+  aliases:
+  - heavy
+resources:
+- recipe:
+    id: urn:example:recipe:studio-input
+    revision: first-edition
+    fingerprint: sha256:5459a20e61c24175ac365fed7fa2fb385d4a006b7526a365904e8ed07693b495
+  key: input-preset
+  path: assets/moved-gain.json
+layout: tonepak-manifest-draft-1
+fingerprint: sha256:64d3d81c2e02442fe59baa0c7c67be0575a8e8e8c0f463d3aa3587b165f5030f

@@ -1,0 +1,93 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:bundled-cabinet",
+  "revision": "first-edition",
+  "name": "Bundled Synthetic Cabinet Example",
+  "curators": [],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:bundled-synthetic-cabinet",
+      "revision": "first-edition",
+      "name": "Synthetic Cabinet",
+      "toners": [],
+      "completeness": "complete",
+      "dependencies": [
+        {
+          "key": "cabinet-ir",
+          "kind": "cabinet-ir",
+          "name": "Synthetic cabinet impulse response",
+          "fingerprint": "sha256:0dccf06fb965e6775364d656cd22c5ec36318e28f9273f2aa07b2626285114a0",
+          "bytes": 76,
+          "wav": {
+            "encoding": "pcm",
+            "channels": 1,
+            "sampleRate": 48000,
+            "bitsPerSample": 16,
+            "frames": 16
+          },
+          "filenameHint": "synthetic-cabinet.wav"
+        }
+      ],
+      "stages": [
+        {
+          "id": "input-gain",
+          "name": "Authored input gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": -6000
+            }
+          }
+        },
+        {
+          "id": "cabinet",
+          "name": "Exact cabinet impulse response",
+          "roles": [
+            "cabinet"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.cabinet-ir",
+            "version": "0.1-draft.1",
+            "settings": {
+              "dependencyKey": "cabinet-ir",
+              "gainMilliDb": 0,
+              "normalization": "none",
+              "channelMode": "mono-per-channel"
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:dc6ee4a3367a076515d8e7001e2552f62d9c68dcc45b6722b5176ef7d45181fb"
+    }
+  ],
+  "tones": [
+    {
+      "id": "cabinet",
+      "name": "Cabinet",
+      "preferred": {
+        "id": "urn:example:recipe:bundled-synthetic-cabinet",
+        "revision": "first-edition",
+        "fingerprint": "sha256:dc6ee4a3367a076515d8e7001e2552f62d9c68dcc45b6722b5176ef7d45181fb"
+      }
+    }
+  ],
+  "fingerprint": "sha256:fe6626e98d21725fbdb96a020f2afd53a1b1e384dbdea1da66be0306a7c4368e",
+  "bundledIr": [
+    {
+      "path": "irs/synthetic-cabinet.wav",
+      "bytes": 76,
+      "fingerprint": "sha256:0dccf06fb965e6775364d656cd22c5ec36318e28f9273f2aa07b2626285114a0",
+      "notices": [
+        {
+          "path": "licenses/synthetic-cabinet.txt",
+          "bytes": 178,
+          "fingerprint": "sha256:f6cc99c31a60e3d21a7dff867da822358bfad50a973e0f993aa35d371c0918a9"
+        }
+      ]
+    }
+  ]
+}

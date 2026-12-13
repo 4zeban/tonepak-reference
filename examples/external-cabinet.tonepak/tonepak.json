@@ -1,0 +1,111 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:external-cabinet",
+  "revision": "synthetic-edition",
+  "name": "Exact External Cabinet Example",
+  "curators": [],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:external-cabinet",
+      "revision": "synthetic-edition",
+      "name": "Installed Cabinet Starting Point",
+      "toners": [],
+      "completeness": "complete",
+      "dependencies": [
+        {
+          "key": "cabinet-ir",
+          "kind": "cabinet-ir",
+          "name": "Synthetic cabinet impulse response",
+          "fingerprint": "sha256:0dccf06fb965e6775364d656cd22c5ec36318e28f9273f2aa07b2626285114a0",
+          "bytes": 76,
+          "wav": {
+            "encoding": "pcm",
+            "channels": 1,
+            "sampleRate": 48000,
+            "bitsPerSample": 16,
+            "frames": 16
+          },
+          "filenameHint": "synthetic-cabinet.wav"
+        }
+      ],
+      "stages": [
+        {
+          "id": "input-gain",
+          "name": "Authored input gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": -6000
+            }
+          }
+        },
+        {
+          "id": "cabinet",
+          "name": "Exact external cabinet IR",
+          "roles": [
+            "cabinet"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.cabinet-ir",
+            "version": "0.1-draft.1",
+            "settings": {
+              "dependencyKey": "cabinet-ir",
+              "gainMilliDb": 0,
+              "normalization": "none",
+              "channelMode": "mono-per-channel"
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:b07dad8078adb309e458cfdd91994ead7660974f848a77c9550f068ec5c755e1"
+    },
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:dry-input",
+      "revision": "first-edition",
+      "name": "Independent Dry Input",
+      "toners": [],
+      "completeness": "complete",
+      "stages": [
+        {
+          "id": "input-gain",
+          "name": "Unity gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": 0
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:6ebec6e96c4da98b15269c22452e537bd1211be2a8162bffdbaabb3af6f6d4d7"
+    }
+  ],
+  "tones": [
+    {
+      "id": "cabinet",
+      "name": "Cabinet",
+      "preferred": {
+        "id": "urn:example:recipe:external-cabinet",
+        "revision": "synthetic-edition",
+        "fingerprint": "sha256:b07dad8078adb309e458cfdd91994ead7660974f848a77c9550f068ec5c755e1"
+      }
+    },
+    {
+      "id": "dry",
+      "name": "Dry",
+      "preferred": {
+        "id": "urn:example:recipe:dry-input",
+        "revision": "first-edition",
+        "fingerprint": "sha256:6ebec6e96c4da98b15269c22452e537bd1211be2a8162bffdbaabb3af6f6d4d7"
+      }
+    }
+  ],
+  "fingerprint": "sha256:95b6c6034b85b251ea582b4b836faf7680712da41a1351f7460d64119e524de1"
+}

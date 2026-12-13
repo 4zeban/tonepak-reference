@@ -1,0 +1,79 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:authoring-source",
+  "revision": "first",
+  "name": "Editable Source",
+  "curators": [],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:editable-gain",
+      "revision": "first",
+      "name": "Editable Gain",
+      "toners": [],
+      "completeness": "complete",
+      "stages": [
+        {
+          "id": "gain",
+          "name": "Gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": -3000
+            }
+          }
+        }
+      ],
+      "authoringSources": [
+        {
+          "fileKey": "gain-project",
+          "format": "org.example.gain-project",
+          "filename": "gain-example.project",
+          "relationship": "starting-point",
+          "stageId": "gain",
+          "contributors": [
+            {
+              "name": "Example Author"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "key": "gain-project",
+          "bytes": 36,
+          "fingerprint": "sha256:22573ec97a909a9df899421916babda5a10e625a4bfd1a44287f8c8e06c844dd",
+          "redistribution": {
+            "standardId": "CC0-1.0"
+          }
+        }
+      ],
+      "fingerprint": "sha256:4dfc09610a7a2225d133538081160cc58c351eb99089fb869a90a6da960cb679"
+    }
+  ],
+  "tones": [
+    {
+      "id": "gain",
+      "name": "Editable Gain",
+      "preferred": {
+        "id": "urn:example:recipe:editable-gain",
+        "revision": "first",
+        "fingerprint": "sha256:4dfc09610a7a2225d133538081160cc58c351eb99089fb869a90a6da960cb679"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "recipe": {
+        "id": "urn:example:recipe:editable-gain",
+        "revision": "first",
+        "fingerprint": "sha256:4dfc09610a7a2225d133538081160cc58c351eb99089fb869a90a6da960cb679"
+      },
+      "key": "gain-project",
+      "path": "sources/example.bin"
+    }
+  ],
+  "fingerprint": "sha256:31313ac764d8068f92149430dc0715378377e9e42e7679b39b0d3d8ff1693046"
+}

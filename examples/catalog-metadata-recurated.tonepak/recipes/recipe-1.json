@@ -1,0 +1,34 @@
+{
+  "kind": "adaptation",
+  "id": "urn:example:recipe:album-vocal-lift",
+  "revision": "first-edition",
+  "name": "Album Vocal Lift",
+  "toners": [
+    {
+      "name": "Mira"
+    }
+  ],
+  "completeness": "complete",
+  "base": {
+    "id": "urn:example:recipe:album-vocal-level",
+    "revision": "first-edition",
+    "fingerprint": "sha256:03d0f5e5aa142cc6d0bc088a4ecaf8339ffe2070491f82c1e16233e25215932e"
+  },
+  "edits": [
+    {
+      "op": "set-parameter",
+      "stageId": "input-gain",
+      "parameter": "gainMilliDb",
+      "value": -3000
+    }
+  ],
+  "fingerprint": "sha256:8710428c5cc7dcd00918e31aaef4fcbb9bab0384c99a3d18d8136a21dafb8da3",
+  "intendedScope": [
+    "section",
+    "live-set"
+  ],
+  "inputGuidance": "Voice or another source at a comparable level; this guidance imposes no device or instrument requirement.",
+  "redistribution": {
+    "terms": "Illustrative adaptation declaration: contact the adapting toner for redistribution terms; base and preset declarations remain separate."
+  }
+}

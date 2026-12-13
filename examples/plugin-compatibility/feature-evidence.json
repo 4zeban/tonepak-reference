@@ -1,0 +1,46 @@
+{
+  "format": "tonepak-feature-evidence-draft-1",
+  "stages": [
+    {
+      "recipe": {
+        "id": "urn:example:recipe:fallback-amp-a",
+        "revision": "first-edition",
+        "fingerprint": "sha256:1c213f447cd52d72905e5edca7912e273d2e8d06603eef120d4d2c8220e73761"
+      },
+      "stageId": "amp",
+      "features": {
+        "coverage": "complete",
+        "required": [
+          "amp:extended"
+        ],
+        "source": "synthetic-effective-preset"
+      }
+    },
+    {
+      "recipe": {
+        "id": "urn:example:recipe:fallback-amp-b",
+        "revision": "first-edition",
+        "fingerprint": "sha256:127439b1d3826c523c424ae04471d3f83b0b6fec2a850b00939c39ff349e413e"
+      },
+      "stageId": "amp",
+      "features": {
+        "coverage": "complete",
+        "required": [],
+        "source": "synthetic-effective-preset"
+      }
+    },
+    {
+      "recipe": {
+        "id": "urn:example:recipe:fallback-amp-c",
+        "revision": "first-edition",
+        "fingerprint": "sha256:aced78e772d55548fca653c9a5b43edb33dbc40c0725526a467097942bd1ddd5"
+      },
+      "stageId": "amp",
+      "features": {
+        "coverage": "partial",
+        "required": [],
+        "source": "synthetic-effective-preset"
+      }
+    }
+  ]
+}

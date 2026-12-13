@@ -1,0 +1,26 @@
+layout: tonepak-manifest-draft-1
+id: urn:example:pak:night-signal
+revision: first-edition
+name: Night Signal — gain exchange
+curators:
+  - name: Sam
+recipes:
+  - recipes/album-level.json
+  - recipes/chorus-level.json
+tones:
+  - id: verse-rhythm
+    name: Verse Rhythm
+    preferred:
+      id: urn:example:recipe:album-level
+      revision: first-edition
+      fingerprint: sha256:d2f050d0b5031bd1a2cd814bee8e3fac01fec657abf91e9b0b0b0399ae701f14
+    aliases: [rhythm]
+  - id: chorus-lift
+    name: Chorus Lift
+    preferred:
+      id: urn:example:recipe:chorus-level
+      revision: first-edition
+      fingerprint: sha256:45d164129f680d2394f96f9b6e21897665ca09bf294ca6b5f4e7e76d8e1d0d4d
+    aliases: [heavy]
+    recommendation: Use Chorus Lift when the full band comes in.
+fingerprint: sha256:92cf53d8cfc3876c4c504f19f1feb4dcfe83a4d4f45e4c980c75c9cecf2cd871

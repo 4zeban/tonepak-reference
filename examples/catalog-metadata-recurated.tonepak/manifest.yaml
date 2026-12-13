@@ -1,0 +1,34 @@
+id: urn:example:pak:catalog-metadata-recurated
+revision: first-edition
+name: Same album recipe, different curator
+curators:
+- name: Rowan
+redistribution:
+  terms: 'Illustrative collection declaration: contact Rowan about this separate curation;
+    included recipe and preset declarations remain separate.'
+recipes:
+- recipes/recipe-0.json
+- recipes/recipe-1.json
+- recipes/recipe-2.json
+tones:
+- id: vocal
+  name: Track Seven Vocal
+  preferred:
+    id: urn:example:recipe:album-vocal-level
+    revision: first-edition
+    fingerprint: sha256:03d0f5e5aa142cc6d0bc088a4ecaf8339ffe2070491f82c1e16233e25215932e
+  alternatives:
+  - id: urn:example:recipe:album-vocal-lift
+    revision: first-edition
+    fingerprint: sha256:8710428c5cc7dcd00918e31aaef4fcbb9bab0384c99a3d18d8136a21dafb8da3
+  recommendation: Try Album Vocal Level on track seven, then choose the lift manually
+    if wanted.
+resources:
+- recipe:
+    id: urn:example:recipe:album-vocal-level
+    revision: first-edition
+    fingerprint: sha256:03d0f5e5aa142cc6d0bc088a4ecaf8339ffe2070491f82c1e16233e25215932e
+  key: input-preset
+  path: assets/moved-level.json
+fingerprint: sha256:bbce5bd38cac2e5d7831e99d083f326f42803aa4f95734c6e32315465cca61be
+layout: tonepak-manifest-draft-1

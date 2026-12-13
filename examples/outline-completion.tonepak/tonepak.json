@@ -1,0 +1,170 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:outline-completion",
+  "revision": "first-edition",
+  "name": "Complete a pinned outline",
+  "curators": [
+    {
+      "name": "Sam"
+    }
+  ],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:amp-outline",
+      "revision": "sketch-one",
+      "name": "Amp and output level sketch",
+      "toners": [
+        {
+          "name": "Jules"
+        }
+      ],
+      "completeness": "outline",
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp A",
+          "classId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp",
+          "name": "Starting amp choice",
+          "roles": [
+            "amp"
+          ],
+          "dependencyKeys": [
+            "amp-plugin"
+          ]
+        },
+        {
+          "id": "output-level",
+          "name": "Set final output level",
+          "roles": [
+            "level"
+          ]
+        }
+      ],
+      "fingerprint": "sha256:a0f2e4bde05b96a0d155b1aa58561f0a2e5c54fbee78ebfcdb1f535230923ef9"
+    },
+    {
+      "kind": "adaptation",
+      "id": "urn:example:recipe:completed-amp",
+      "revision": "first-edition",
+      "name": "Completed amp and output level",
+      "toners": [
+        {
+          "name": "Mira"
+        }
+      ],
+      "completeness": "complete",
+      "base": {
+        "id": "urn:example:recipe:amp-outline",
+        "revision": "sketch-one",
+        "fingerprint": "sha256:a0f2e4bde05b96a0d155b1aa58561f0a2e5c54fbee78ebfcdb1f535230923ef9"
+      },
+      "files": [
+        {
+          "key": "amp-preset",
+          "bytes": 98,
+          "fingerprint": "sha256:b9f2fa7f7b9cbacc37e4acc9f85fea5e9af2305432dd141ba26a1ec15848ec9d"
+        }
+      ],
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional Amp B",
+          "classId": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "edits": [
+        {
+          "op": "replace-stage",
+          "stageId": "amp",
+          "stage": {
+            "id": "amp",
+            "name": "Concrete fictional amp B",
+            "roles": [
+              "amp"
+            ],
+            "bypass": false,
+            "implementation": {
+              "type": "org.example.completed-amp",
+              "version": "1",
+              "settings": {
+                "presetKey": "amp-preset"
+              },
+              "fileKeys": [
+                "amp-preset"
+              ],
+              "dependencyKeys": [
+                "amp-plugin"
+              ]
+            }
+          }
+        },
+        {
+          "op": "replace-stage",
+          "stageId": "output-level",
+          "stage": {
+            "id": "output-level",
+            "name": "Final level at minus 6 dB",
+            "roles": [
+              "level"
+            ],
+            "bypass": false,
+            "implementation": {
+              "type": "org.tonepak.gain",
+              "version": "0.1-draft.1",
+              "settings": {
+                "gainMilliDb": -6000
+              }
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:8cdb7bc66d7729f2cb3be76f41de9f04b15623b20d82461f401a7edd3979901e"
+    }
+  ],
+  "tones": [
+    {
+      "id": "outline",
+      "name": "Original sketch",
+      "preferred": {
+        "id": "urn:example:recipe:amp-outline",
+        "revision": "sketch-one",
+        "fingerprint": "sha256:a0f2e4bde05b96a0d155b1aa58561f0a2e5c54fbee78ebfcdb1f535230923ef9"
+      }
+    },
+    {
+      "id": "completed",
+      "name": "Completed recipe",
+      "preferred": {
+        "id": "urn:example:recipe:completed-amp",
+        "revision": "first-edition",
+        "fingerprint": "sha256:8cdb7bc66d7729f2cb3be76f41de9f04b15623b20d82461f401a7edd3979901e"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "recipe": {
+        "id": "urn:example:recipe:completed-amp",
+        "revision": "first-edition",
+        "fingerprint": "sha256:8cdb7bc66d7729f2cb3be76f41de9f04b15623b20d82461f401a7edd3979901e"
+      },
+      "key": "amp-preset",
+      "path": "presets/completed-amp.json"
+    }
+  ],
+  "fingerprint": "sha256:2d31c786d9d097729f6ecefc007c279cc054fb6813fcf9ae771c2a0e8cbb6c3d"
+}

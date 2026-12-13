@@ -1,0 +1,97 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:night-signal",
+  "revision": "first-edition",
+  "name": "Night Signal — gain exchange",
+  "curators": [
+    {
+      "name": "Sam"
+    }
+  ],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:album-level",
+      "revision": "first-edition",
+      "name": "Album Level",
+      "toners": [
+        {
+          "name": "Jules"
+        }
+      ],
+      "completeness": "complete",
+      "stages": [
+        {
+          "id": "input-gain",
+          "name": "Authored input gain",
+          "roles": [
+            "gain"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": -6000
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:d2f050d0b5031bd1a2cd814bee8e3fac01fec657abf91e9b0b0b0399ae701f14"
+    },
+    {
+      "kind": "adaptation",
+      "id": "urn:example:recipe:chorus-level",
+      "revision": "first-edition",
+      "name": "Chorus Level",
+      "toners": [
+        {
+          "name": "Mira"
+        }
+      ],
+      "completeness": "complete",
+      "base": {
+        "id": "urn:example:recipe:album-level",
+        "revision": "first-edition",
+        "fingerprint": "sha256:d2f050d0b5031bd1a2cd814bee8e3fac01fec657abf91e9b0b0b0399ae701f14"
+      },
+      "edits": [
+        {
+          "op": "set-parameter",
+          "stageId": "input-gain",
+          "parameter": "gainMilliDb",
+          "value": -3000
+        }
+      ],
+      "fingerprint": "sha256:45d164129f680d2394f96f9b6e21897665ca09bf294ca6b5f4e7e76d8e1d0d4d"
+    }
+  ],
+  "tones": [
+    {
+      "id": "verse-rhythm",
+      "name": "Verse Rhythm",
+      "preferred": {
+        "id": "urn:example:recipe:album-level",
+        "revision": "first-edition",
+        "fingerprint": "sha256:d2f050d0b5031bd1a2cd814bee8e3fac01fec657abf91e9b0b0b0399ae701f14"
+      },
+      "aliases": [
+        "rhythm"
+      ]
+    },
+    {
+      "id": "chorus-lift",
+      "name": "Chorus Lift",
+      "preferred": {
+        "id": "urn:example:recipe:chorus-level",
+        "revision": "first-edition",
+        "fingerprint": "sha256:45d164129f680d2394f96f9b6e21897665ca09bf294ca6b5f4e7e76d8e1d0d4d"
+      },
+      "aliases": [
+        "heavy"
+      ],
+      "recommendation": "Use Chorus Lift when the full band comes in."
+    }
+  ],
+  "fingerprint": "sha256:92cf53d8cfc3876c4c504f19f1feb4dcfe83a4d4f45e4c980c75c9cecf2cd871"
+}

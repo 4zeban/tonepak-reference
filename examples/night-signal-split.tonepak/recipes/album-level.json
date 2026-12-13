@@ -1,0 +1,30 @@
+{
+  "kind": "recipe",
+  "id": "urn:example:recipe:album-level",
+  "revision": "first-edition",
+  "name": "Album Level",
+  "toners": [
+    {
+      "name": "Jules"
+    }
+  ],
+  "completeness": "complete",
+  "stages": [
+    {
+      "id": "input-gain",
+      "name": "Authored input gain",
+      "roles": [
+        "gain"
+      ],
+      "bypass": false,
+      "implementation": {
+        "type": "org.tonepak.gain",
+        "version": "0.1-draft.1",
+        "settings": {
+          "gainMilliDb": -6000
+        }
+      }
+    }
+  ],
+  "fingerprint": "sha256:d2f050d0b5031bd1a2cd814bee8e3fac01fec657abf91e9b0b0b0399ae701f14"
+}

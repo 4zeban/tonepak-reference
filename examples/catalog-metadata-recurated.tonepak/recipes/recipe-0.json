@@ -1,0 +1,51 @@
+{
+  "kind": "recipe",
+  "id": "urn:example:recipe:album-vocal-level",
+  "revision": "first-edition",
+  "name": "Album Vocal Level",
+  "toners": [
+    {
+      "name": "Jules"
+    }
+  ],
+  "completeness": "complete",
+  "files": [
+    {
+      "key": "input-preset",
+      "fingerprint": "sha256:186632ccf11553ef3886b23552310408c361c59e94bb3b5d54f7321da285b5bf",
+      "redistribution": {
+        "terms": "Illustrative preset declaration: separate permission is required from the preset author."
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "input-gain",
+      "name": "Authored preset gain",
+      "roles": [
+        "gain"
+      ],
+      "bypass": false,
+      "implementation": {
+        "type": "org.tonepak.gain-preset",
+        "version": "0.1-draft.1",
+        "settings": {
+          "presetKey": "input-preset"
+        }
+      }
+    }
+  ],
+  "fingerprint": "sha256:03d0f5e5aa142cc6d0bc088a4ecaf8339ffe2070491f82c1e16233e25215932e",
+  "subject": {
+    "artist": "The Example Ensemble",
+    "album": "Night Signals"
+  },
+  "intendedScope": [
+    "artist",
+    "album"
+  ],
+  "inputGuidance": "Close-miked lead vocal. Local recording trim is host guidance, not an authored processing requirement.",
+  "redistribution": {
+    "terms": "Illustrative recipe declaration: obtain redistribution terms from the recipe author before sharing."
+  }
+}

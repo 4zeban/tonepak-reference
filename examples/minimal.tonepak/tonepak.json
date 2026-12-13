@@ -1,0 +1,36 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:outline",
+  "revision": "sketch-one",
+  "name": "A collaboration starting point",
+  "curators": [],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:amp-outline",
+      "revision": "sketch-one",
+      "name": "Amp and Cabinet Sketch",
+      "toners": [],
+      "completeness": "outline",
+      "stages": [
+        {
+          "id": "amp",
+          "name": "Choose an amp",
+          "roles": [
+            "amp"
+          ]
+        },
+        {
+          "id": "cabinet",
+          "name": "Choose a cabinet",
+          "roles": [
+            "cabinet"
+          ]
+        }
+      ],
+      "fingerprint": "sha256:76fed18276dd1df3fe1d1c1dc0b05d4ada70a117681d3840addc9f0d168bfdcf"
+    }
+  ],
+  "tones": [],
+  "fingerprint": "sha256:5c92a178dd6fa31870811a72760bdf946b4f97f12415550b9087e36df39f34dd"
+}

@@ -1,0 +1,32 @@
+{
+  "format": "tonepak-compatibility-inventory-draft-1",
+  "coverage": "complete",
+  "entries": [
+    {
+      "classId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "version": "1.0.0",
+      "verified": true,
+      "source": "factory-class-info",
+      "features": {
+        "coverage": "complete",
+        "available": [
+          "amp:stock"
+        ],
+        "unavailable": [],
+        "source": "synthetic-stock-edition"
+      }
+    },
+    {
+      "classId": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "version": "1.0.0",
+      "verified": true,
+      "source": "factory-class-info"
+    },
+    {
+      "classId": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "version": "1.0.0",
+      "verified": true,
+      "source": "factory-class-info"
+    }
+  ]
+}

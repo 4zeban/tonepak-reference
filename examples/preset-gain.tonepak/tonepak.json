@@ -1,0 +1,101 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:preset-gain",
+  "revision": "first-edition",
+  "name": "Authored Preset Exchange",
+  "curators": [
+    {
+      "name": "Sam"
+    }
+  ],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:studio-input",
+      "revision": "first-edition",
+      "name": "Studio Input",
+      "toners": [
+        {
+          "name": "Jules"
+        }
+      ],
+      "completeness": "complete",
+      "files": [
+        {
+          "key": "input-preset",
+          "fingerprint": "sha256:186632ccf11553ef3886b23552310408c361c59e94bb3b5d54f7321da285b5bf"
+        }
+      ],
+      "stages": [
+        {
+          "id": "input-gain",
+          "name": "Authored preset gain",
+          "roles": [
+            "gain"
+          ],
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain-preset",
+            "version": "0.1-draft.1",
+            "settings": {
+              "presetKey": "input-preset"
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:5459a20e61c24175ac365fed7fa2fb385d4a006b7526a365904e8ed07693b495"
+    },
+    {
+      "kind": "adaptation",
+      "id": "urn:example:recipe:studio-chorus",
+      "revision": "first-edition",
+      "name": "Studio Chorus",
+      "toners": [
+        {
+          "name": "Mira"
+        }
+      ],
+      "completeness": "complete",
+      "base": {
+        "id": "urn:example:recipe:studio-input",
+        "revision": "first-edition",
+        "fingerprint": "sha256:5459a20e61c24175ac365fed7fa2fb385d4a006b7526a365904e8ed07693b495"
+      },
+      "edits": [
+        {
+          "op": "set-parameter",
+          "stageId": "input-gain",
+          "parameter": "gainMilliDb",
+          "value": -3000
+        }
+      ],
+      "fingerprint": "sha256:919fc51ffd08c3ab5d9b00bb305855f9d083336ae8249ea0d5b2c0130a5bcff3"
+    }
+  ],
+  "tones": [
+    {
+      "id": "chorus",
+      "name": "Chorus Lift",
+      "preferred": {
+        "id": "urn:example:recipe:studio-chorus",
+        "revision": "first-edition",
+        "fingerprint": "sha256:919fc51ffd08c3ab5d9b00bb305855f9d083336ae8249ea0d5b2c0130a5bcff3"
+      },
+      "aliases": [
+        "heavy"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "recipe": {
+        "id": "urn:example:recipe:studio-input",
+        "revision": "first-edition",
+        "fingerprint": "sha256:5459a20e61c24175ac365fed7fa2fb385d4a006b7526a365904e8ed07693b495"
+      },
+      "key": "input-preset",
+      "path": "presets/studio-gain.json"
+    }
+  ],
+  "fingerprint": "sha256:43652b78eb3d43599dea13b3b8bed859abc25ea5b47c485a6ac579a77f0e8eae"
+}

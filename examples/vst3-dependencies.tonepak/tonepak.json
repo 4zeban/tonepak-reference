@@ -1,0 +1,137 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:vst3-dependencies",
+  "revision": "synthetic-edition",
+  "name": "VST3 identity and version requirements",
+  "curators": [],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:vst3-exact",
+      "revision": "synthetic-edition",
+      "name": "Example processor requirement — exact",
+      "toners": [],
+      "completeness": "outline",
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Example Processor",
+          "classId": "0123456789ABCDEF0011223344556677",
+          "authoredVersion": "2.1.0",
+          "acceptedVersions": []
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp-suite",
+          "name": "Plugin choice; starting state not yet authored",
+          "roles": [
+            "amp"
+          ],
+          "dependencyKeys": [
+            "amp-plugin"
+          ]
+        }
+      ],
+      "fingerprint": "sha256:568b61154679dc50006bb3dd16f89e6beccd2ec5d684e0f130c3cc10b503dd79"
+    },
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:vst3-incompatible",
+      "revision": "synthetic-edition",
+      "name": "Example processor requirement — incompatible",
+      "toners": [],
+      "completeness": "outline",
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Example Processor",
+          "classId": "0123456789ABCDEF0011223344556677",
+          "authoredVersion": "2.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp-suite",
+          "name": "Plugin choice; starting state not yet authored",
+          "roles": [
+            "amp"
+          ],
+          "dependencyKeys": [
+            "amp-plugin"
+          ]
+        }
+      ],
+      "fingerprint": "sha256:211aef87e536aa88e46dac892f8d9a5285d988d90ffadcbb64fe5081db911d13"
+    },
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:vst3-compatible",
+      "revision": "synthetic-edition",
+      "name": "Example processor requirement — compatible",
+      "toners": [],
+      "completeness": "outline",
+      "dependencies": [
+        {
+          "key": "amp-plugin",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Example Processor",
+          "classId": "0123456789ABCDEF0011223344556677",
+          "authoredVersion": "2.0.0",
+          "acceptedVersions": [
+            "2.1.0"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "amp-suite",
+          "name": "Plugin choice; starting state not yet authored",
+          "roles": [
+            "amp"
+          ],
+          "dependencyKeys": [
+            "amp-plugin"
+          ]
+        }
+      ],
+      "fingerprint": "sha256:c73d1ec233741ffb29a736ace82b0b6e3a68c9a790dec2f3afeb285c62e2e059"
+    }
+  ],
+  "tones": [
+    {
+      "id": "exact",
+      "name": "Exact",
+      "preferred": {
+        "id": "urn:example:recipe:vst3-exact",
+        "revision": "synthetic-edition",
+        "fingerprint": "sha256:568b61154679dc50006bb3dd16f89e6beccd2ec5d684e0f130c3cc10b503dd79"
+      }
+    },
+    {
+      "id": "incompatible",
+      "name": "Incompatible",
+      "preferred": {
+        "id": "urn:example:recipe:vst3-incompatible",
+        "revision": "synthetic-edition",
+        "fingerprint": "sha256:211aef87e536aa88e46dac892f8d9a5285d988d90ffadcbb64fe5081db911d13"
+      }
+    },
+    {
+      "id": "compatible",
+      "name": "Compatible",
+      "preferred": {
+        "id": "urn:example:recipe:vst3-compatible",
+        "revision": "synthetic-edition",
+        "fingerprint": "sha256:c73d1ec233741ffb29a736ace82b0b6e3a68c9a790dec2f3afeb285c62e2e059"
+      }
+    }
+  ],
+  "fingerprint": "sha256:421076c249325bddb5685b88da57d1548b4d01fcf1c14b53127c3de36c3fc69a"
+}

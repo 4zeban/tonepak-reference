@@ -1,0 +1,210 @@
+{
+  "format": "tonepak-directory-draft-1",
+  "id": "urn:example:pak:stage-edits",
+  "revision": "first-edition",
+  "name": "Sequential stage edits",
+  "curators": [
+    {
+      "name": "Sam"
+    }
+  ],
+  "recipes": [
+    {
+      "kind": "recipe",
+      "id": "urn:example:recipe:stage-edits-base",
+      "revision": "first-edition",
+      "name": "Base with old amp and shared dependency",
+      "toners": [
+        {
+          "name": "Jules"
+        }
+      ],
+      "completeness": "complete",
+      "dependencies": [
+        {
+          "key": "old-amp",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional dependency A",
+          "classId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        },
+        {
+          "key": "shared",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional dependency C",
+          "classId": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "stages": [
+        {
+          "id": "input-gain",
+          "name": "Input Gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": -3000
+            }
+          }
+        },
+        {
+          "id": "old-amp",
+          "name": "Old Amp",
+          "bypass": false,
+          "implementation": {
+            "type": "org.example.old-amp",
+            "version": "1",
+            "settings": {
+              "purpose": "Illustrative stage-edit fixture"
+            },
+            "fileKeys": [],
+            "dependencyKeys": [
+              "old-amp",
+              "shared"
+            ]
+          }
+        },
+        {
+          "id": "shared-stage",
+          "name": "Shared Stage",
+          "bypass": false,
+          "implementation": {
+            "type": "org.example.shared-stage",
+            "version": "1",
+            "settings": {
+              "purpose": "Illustrative stage-edit fixture"
+            },
+            "fileKeys": [],
+            "dependencyKeys": [
+              "shared"
+            ]
+          }
+        },
+        {
+          "id": "output-gain",
+          "name": "Output Gain",
+          "bypass": false,
+          "implementation": {
+            "type": "org.tonepak.gain",
+            "version": "0.1-draft.1",
+            "settings": {
+              "gainMilliDb": -6000
+            }
+          }
+        }
+      ],
+      "fingerprint": "sha256:46271e774c6124bbc07a1e0d75f5115f01a226189958e1b13618ad37f1d649e3"
+    },
+    {
+      "kind": "adaptation",
+      "id": "urn:example:recipe:stage-edits-adaptation",
+      "revision": "first-edition",
+      "name": "New amp and reordered shared stage",
+      "toners": [
+        {
+          "name": "Mira"
+        }
+      ],
+      "completeness": "complete",
+      "base": {
+        "id": "urn:example:recipe:stage-edits-base",
+        "revision": "first-edition",
+        "fingerprint": "sha256:46271e774c6124bbc07a1e0d75f5115f01a226189958e1b13618ad37f1d649e3"
+      },
+      "files": [
+        {
+          "key": "amp-preset",
+          "bytes": 92,
+          "fingerprint": "sha256:74e8bf8f3bff6696a9b5c873c9775a8a30c7a2a4e1bf1a1bf56b55e79bd500fb"
+        }
+      ],
+      "dependencies": [
+        {
+          "key": "new-amp",
+          "kind": "plugin",
+          "format": "vst3",
+          "name": "Fictional dependency B",
+          "classId": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "authoredVersion": "1.0.0",
+          "acceptedVersions": []
+        }
+      ],
+      "edits": [
+        {
+          "op": "add-stage",
+          "stage": {
+            "id": "new-amp",
+            "name": "New Amp",
+            "bypass": false,
+            "implementation": {
+              "type": "org.example.new-amp",
+              "version": "1",
+              "settings": {
+                "presetKey": "amp-preset"
+              },
+              "fileKeys": [
+                "amp-preset"
+              ],
+              "dependencyKeys": [
+                "new-amp"
+              ]
+            }
+          },
+          "position": {
+            "after": "input-gain"
+          }
+        },
+        {
+          "op": "remove-stage",
+          "stageId": "old-amp"
+        },
+        {
+          "op": "move-stage",
+          "stageId": "shared-stage",
+          "position": {
+            "at": "first"
+          }
+        }
+      ],
+      "fingerprint": "sha256:991ff872f88e40e21bd504d3e1eca7ed2e3e99defda2913bc824323d43efa788"
+    }
+  ],
+  "tones": [
+    {
+      "id": "base",
+      "name": "Base",
+      "preferred": {
+        "id": "urn:example:recipe:stage-edits-base",
+        "revision": "first-edition",
+        "fingerprint": "sha256:46271e774c6124bbc07a1e0d75f5115f01a226189958e1b13618ad37f1d649e3"
+      }
+    },
+    {
+      "id": "adapted",
+      "name": "Adapted",
+      "preferred": {
+        "id": "urn:example:recipe:stage-edits-adaptation",
+        "revision": "first-edition",
+        "fingerprint": "sha256:991ff872f88e40e21bd504d3e1eca7ed2e3e99defda2913bc824323d43efa788"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "recipe": {
+        "id": "urn:example:recipe:stage-edits-adaptation",
+        "revision": "first-edition",
+        "fingerprint": "sha256:991ff872f88e40e21bd504d3e1eca7ed2e3e99defda2913bc824323d43efa788"
+      },
+      "key": "amp-preset",
+      "path": "presets/new-amp.json"
+    }
+  ],
+  "fingerprint": "sha256:d229ad6992194d05f6c62891333d56bd52f7d47938469873c24a5f4e49076227"
+}

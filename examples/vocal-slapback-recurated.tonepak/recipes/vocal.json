@@ -1,0 +1,50 @@
+{
+  "kind": "recipe",
+  "id": "urn:example:recipe:vocal-slapback",
+  "revision": "first-edition",
+  "name": "Lead Vocal Slapback",
+  "toners": [
+    {
+      "name": "Jules"
+    }
+  ],
+  "completeness": "complete",
+  "files": [
+    {
+      "key": "slap-preset",
+      "bytes": 209,
+      "fingerprint": "sha256:5090456e33584f7a0e58b0022c3bce0505c18a46f1ba77a1f59d1a03db999f46"
+    }
+  ],
+  "stages": [
+    {
+      "id": "vocal-echo",
+      "name": "Short vocal slapback",
+      "roles": [
+        "delay",
+        "vocal"
+      ],
+      "bypass": false,
+      "implementation": {
+        "type": "org.example.vocal-slapback",
+        "version": "1",
+        "settings": {
+          "presetKey": "slap-preset",
+          "presentation": {
+            "label": "Tight vocal slap",
+            "tags": [
+              "vocal",
+              "single-echo"
+            ],
+            "showTail": true
+          }
+        },
+        "fileKeys": [
+          "slap-preset"
+        ],
+        "dependencyKeys": []
+      }
+    }
+  ],
+  "fingerprint": "sha256:e979a280adcbf57d3a5ebfc4a1477ffee83c9b99ca578ea1c4e0c864ab85ff45"
+}

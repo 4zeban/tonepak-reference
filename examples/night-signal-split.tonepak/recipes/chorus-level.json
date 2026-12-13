@@ -1,0 +1,26 @@
+{
+  "kind": "adaptation",
+  "id": "urn:example:recipe:chorus-level",
+  "revision": "first-edition",
+  "name": "Chorus Level",
+  "toners": [
+    {
+      "name": "Mira"
+    }
+  ],
+  "completeness": "complete",
+  "base": {
+    "id": "urn:example:recipe:album-level",
+    "revision": "first-edition",
+    "fingerprint": "sha256:d2f050d0b5031bd1a2cd814bee8e3fac01fec657abf91e9b0b0b0399ae701f14"
+  },
+  "edits": [
+    {
+      "op": "set-parameter",
+      "stageId": "input-gain",
+      "parameter": "gainMilliDb",
+      "value": -3000
+    }
+  ],
+  "fingerprint": "sha256:45d164129f680d2394f96f9b6e21897665ca09bf294ca6b5f4e7e76d8e1d0d4d"
+}
