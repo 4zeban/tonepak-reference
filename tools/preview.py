@@ -20,7 +20,7 @@ def main():
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--tone", help="package-local tone ID, selecting its preferred recipe")
     selection.add_argument("--recipe", nargs=2, metavar=("ID", "REVISION"), help="included recipe edition")
-    parser.add_argument("--output", help="new file for original verified WAV bytes; omit to inspect only")
+    parser.add_argument("--output", help="new file for original verified Ogg Opus or WAV bytes; omit to inspect only")
     args = parser.parse_args()
     try:
         document = profile.load_pak(args.package)
@@ -33,14 +33,16 @@ def main():
             print(json.dumps(dict(status="absent", recipe=reference)))
             return 3
         descriptor = profile.preview_bindings(document)[profile.preview_key(reference)]
-        receipt = dict(status="available", recipe=reference, preview=descriptor, wav=profile.preview_shape(data))
+        suffix = descriptor["mediaType"].split("/")[1]
+        receipt = dict(status="available", recipe=reference, preview=descriptor)
+        receipt[suffix] = profile.preview_shape(data, descriptor["mediaType"])
         if args.output:
             requested = Path(args.output).expanduser().absolute()
             output = requested.parent.resolve(strict=True) / requested.name
             if output.exists() or output.is_symlink():
                 raise ValueError("preview output must not already exist")
             with tempfile.TemporaryDirectory(prefix=".tonepak-preview-", dir=output.parent) as temporary:
-                staged = Path(temporary) / "verified.wav"
+                staged = Path(temporary) / ("verified." + suffix)
                 staged.write_bytes(data)
                 os.link(staged, output)  # Same-filesystem, complete, exclusive publication.
             receipt["output"] = str(output)

@@ -125,7 +125,7 @@ matching for a selected recipe. Ordinary validation and canonical export do not
 search the host or require an external IR; use the documented `--resolve` flow
 for exact, missing, mismatched, or unknown inventory receipts.
 
-You can inspect and extract optional [recipe preview WAVs](https://github.com/4zeban/tonepak-spec/blob/main/spec/recipe-previews.md)
+You can inspect and extract optional [Ogg Opus and WAV recipe previews](https://github.com/4zeban/tonepak-spec/blob/main/spec/recipe-previews.md)
 with `tools/preview.py` without loading plug-ins. See the [preview commands](docs/commands.md#recipe-previews).
 
 The [editable source example](examples/authoring-source.tonepak/) carries

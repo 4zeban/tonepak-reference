@@ -21,7 +21,8 @@ if __package__:
     from .schema_source import SCHEMA_DIRECTORY, load_schema
     from .player_types import check_types
     from .privacy import require_public_paths
-    from .preview_wav import MAX_PREVIEW_BYTES, preview_shape
+    from .preview_ogg import opus_shape
+    from .preview_wav import MAX_PREVIEW_BYTES, preview_shape as preview_wav_shape
 else:
     import bundled_files
     import bundled_ir
@@ -31,7 +32,8 @@ else:
     from schema_source import SCHEMA_DIRECTORY, load_schema
     from player_types import check_types
     from privacy import require_public_paths
-    from preview_wav import MAX_PREVIEW_BYTES, preview_shape
+    from preview_ogg import opus_shape
+    from preview_wav import MAX_PREVIEW_BYTES, preview_shape as preview_wav_shape
 
 try:
     from jsonschema import Draft202012Validator
@@ -77,7 +79,7 @@ RECIPE_VALIDATOR = Draft202012Validator(RECIPE_SCHEMA, registry=REGISTRY)
 PRESET_VALIDATOR = Draft202012Validator(PRESET_SCHEMA, registry=REGISTRY)
 POSIX_INTAKE = all(hasattr(os, flag) for flag in ("O_DIRECTORY", "O_NOFOLLOW", "O_NONBLOCK")) and os.open in os.supports_dir_fd
 RECIPE_PATH = re.compile(r"(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.json\Z")
-PREVIEW_PATH = re.compile(r"(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.wav\Z")
+PREVIEW_PATH = re.compile(r"(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:wav|ogg)\Z")
 RESOURCE_PATH = re.compile(r"(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:json|bin)\Z")
 
 
@@ -974,6 +976,19 @@ def preview_bindings(document):
     return bindings
 
 
+def preview_shape(data, media_type=None):
+    """Inspect an encoded preview. A declared type must agree with the bytes."""
+    if not 0 < len(data) <= MAX_PREVIEW_BYTES:
+        raise ValueError("preview must fit 4 MiB")
+    if media_type is None:
+        media_type = "audio/ogg" if data.startswith(b"OggS") else "audio/wav"
+    if media_type == "audio/ogg":
+        return opus_shape(data)
+    if media_type == "audio/wav":
+        return preview_wav_shape(data)
+    raise ValueError("unsupported preview media type")
+
+
 def verify_previews(document):
     files = getattr(document, "preview_files", {})
     facts, inspected = {}, {}
@@ -982,11 +997,15 @@ def verify_previews(document):
         if not isinstance(data, bytes):
             raise InvalidPak("preview bytes unavailable; use load_pak")
         path = preview["path"]
+        media = preview["mediaType"]
+        suffix = {"audio/wav": "wav", "audio/ogg": "ogg"}.get(media)
+        if not suffix or not path.endswith("." + suffix):
+            raise InvalidPak("preview path does not match media type")
         if path not in inspected:
             try:
-                inspected[path] = (data, file_fingerprint(data), preview_shape(data))
+                inspected[path] = (data, file_fingerprint(data), preview_shape(data, media))
             except ValueError as error:
-                raise InvalidPak(f"invalid preview WAV: {error}") from error
+                raise InvalidPak(f"invalid preview {suffix.upper()}: {error}") from error
         stored, digest, shape = inspected[path]
         if data is not stored and data != stored:
             raise InvalidPak("inconsistent preview snapshot for shared path")
@@ -997,7 +1016,7 @@ def verify_previews(document):
 
 
 def preview_bytes(document, reference):
-    """Return verified original WAV bytes or None; no plugin/type inventory or DSP."""
+    """Return verified original audio bytes or None without loading a decoder."""
     validate(document)
     key = preview_key(reference)
     if key not in {preview_key(recipe) for recipe in document["recipes"]}:
@@ -1069,7 +1088,8 @@ def catalog_view(document, reconstructed):
                          "redistribution": redistribution_view(document),
                          "automaticSubstitution": any(tone.get("fallbacks") for tone in document["tones"]),
                          "tones": list_tones(document)["tones"],
-                         **({"previews": [{**copy.deepcopy(preview), "wav": preview_facts[preview_key(preview["recipe"])]}
+                         **({"previews": [{**copy.deepcopy(preview),
+                                           preview["mediaType"].split("/")[1]: preview_facts[preview_key(preview["recipe"])]}
                                            for preview in document["previews"]]} if "previews" in document else {})},
             "recipes": [{"recipe": reference(recipe), "name": recipe["name"],
                          "kind": recipe["kind"], "completeness": recipe["completeness"],

@@ -119,12 +119,19 @@ python3 tools/compatibility.py edition summary.json \
 
 ## recipe-previews
 
+Inspect the catalog before extracting a clip. An `audio/ogg` declaration
+describes Ogg Opus, and `audio/wav` describes WAV. Use the corresponding
+`.ogg` or `.wav` extension. The command copies the original verified bytes.
+Its JSON result includes either `ogg` or `wav` with the playable frame count,
+sample rate and channels. Reading either format requires no decoder.
+
+
 [Format rules](https://github.com/4zeban/tonepak-spec/blob/main/spec/recipe-previews.md)
 
 ```sh
 python3 tools/validate.py /absolute/pak.tonepak --catalog
 python3 tools/preview.py /absolute/pak.tonepak --tone mixed \
-  --output /absolute/new-preview.wav
+  --output /absolute/new-preview.ogg
 python3 tools/preview.py /absolute/pak.tonepak \
   --recipe urn:example:recipe:album-level first-edition
 ```
