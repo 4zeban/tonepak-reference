@@ -1040,6 +1040,7 @@ def list_tones(document):
         field: document[field] for field in ("id", "revision", "fingerprint")},
         "automaticSubstitution": any(tone.get("fallbacks") for tone in document["tones"]),
         "tones": [{"id": tone["id"], "name": tone["name"],
+                   **({"aliases": copy.deepcopy(tone["aliases"])} if "aliases" in tone else {}),
                    "preferred": choice(tone["preferred"]),
                    "alternatives": [choice(reference) for reference in tone.get("alternatives", [])],
                    "fallbacks": [choice(reference) for reference in tone.get("fallbacks", [])],

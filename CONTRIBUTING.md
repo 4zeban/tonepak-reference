@@ -21,4 +21,6 @@ A refusal test should say which boundary rejected the input and what did
 not happen (for example, no processor started or no output was published).
 Keep synthetic native receipts visibly distinct from real DSP results.
 
-Original contributions are covered by the [repository license](LICENSE).
+Original contributions are licensed under the [Apache License 2.0](LICENSE).
+Only submit material you have the right to contribute under those terms.
+Preserve separate third-party and asset notices and terms.

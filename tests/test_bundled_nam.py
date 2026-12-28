@@ -34,6 +34,9 @@ class BundledNamTests(unittest.TestCase):
         original = profile.load_intake(profile.ZipIntake(EXAMPLE), capture_indexed=True)
         notice = original.indexed_files["licenses/synthetic-fixture.txt"]
         self.assertIn(b"Synthetic fixture created for Tonepak packaging tests", notice)
+        self.assertIn(b"Apache-2.0", notice)
+        self.assertIn((EXAMPLE.parents[1] / "LICENSE").read_bytes(), notice)
+        self.assertEqual(original["revision"], "apache-license-edition")
         pack_directory(self.source, self.repacked)
         repacked = profile.load_intake(profile.ZipIntake(self.repacked), capture_indexed=True)
         self.assertEqual(repacked.indexed_files, original.indexed_files)

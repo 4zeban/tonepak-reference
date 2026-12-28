@@ -13,6 +13,7 @@ into this repository or silently update the pin.
 
 | Task | Entry point |
 | --- | --- |
+| Integrate a Tonepak reader into an app | [Host integration guide](docs/host-integration.md) and `tools/consumer.py` (Python API or JSON command line) |
 | Validate, inspect or resolve declared inventory | `tools/validate.py` (never executes plug-ins) |
 | Pack, unpack, inspect or extract an existing preview | `tools/pack.py`, `tools/unpack.py`, `tools/preview.py` |
 | Build and compare detached compatibility metadata | `tools/compatibility.py` |
@@ -30,8 +31,27 @@ python3 tools/validate.py examples/night-signal-split.tonepak
 python3 -m unittest discover -s tests -v
 ```
 
-Original code and documentation retain GPL-3.0-only. Separate asset notices
-keep their existing terms, including the synthetic cabinet IR fixture.
+Original code and documentation are Apache-2.0; separate asset notices
+keep their existing terms, including the CC0 synthetic cabinet IR fixture.
+
+## Integrating Tonepak into an application
+
+Start with the [host integration guide](docs/host-integration.md). The reference
+can be used as a Python API or from another language through JSON commands:
+
+```sh
+python3 tools/consumer.py examples/night-signal-split.tonepak catalog
+python3 tools/consumer.py examples/night-signal-split.tonepak match rhythm
+python3 tools/consumer.py examples/night-signal-split.tonepak chain --tone verse-rhythm
+```
+
+These entry points validate and reconstruct the exact recipes and expose
+verified package resources and declared requirements. They are equally useful
+for a catalog, an editor, or an audio application. They do not execute
+plug-ins, discover devices, decide trust, or manage live audio. The consuming
+application remains responsible for those choices and verifying that its own
+runtime can prepare the sound. The guide provides a small acceptance example
+and describes how to build on the existing inventory and conformance tools.
 
 ## What a pak looks like
 
@@ -145,17 +165,23 @@ common errors are explained in the guide.
 | --- | --- |
 | [`spec.lock.json`](spec.lock.json) | Pinned specification revision and schema hashes |
 | [`examples/`](examples/) | Example Tonepaks, inventories and assets |
-| [`tools/`](tools/) | Python tools for validation, packaging, inspection and rendering |
+| [`tools/`](tools/) | Python consumer API, validation, packaging, inspection and rendering |
 | [`native/`](native/) | Optional VST3 hosts for offline rendering |
 | [`tests/`](tests/) | Conformance tests and synthetic fixtures |
-| [`docs/`](docs/) | Commands, hand-editing guide and offline rendering instructions |
+| [`docs/`](docs/) | Host integration, commands, hand editing and offline rendering instructions |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 ## License
 
-Unless a file or bundled resource says otherwise, the specification, reference
-code, and original examples are licensed under the
-[GNU General Public License, version 3](LICENSE) (`GPL-3.0-only`). This does not
-assign a license to Tonepaks produced by users, grant rights to third-party
-plug-ins or assets, or change separately declared terms.
+Unless a file or bundled resource says otherwise, the original reference
+code, documentation, tests, and examples are licensed under the
+[Apache License 2.0](LICENSE) (`Apache-2.0`). They may be reused in
+open-source and proprietary applications under those terms. The companion
+specification and schemas have the same license. This does not assign a
+license to Tonepaks produced by users, grant rights to third-party plug-ins
+or assets, or change separately declared terms.
+
+The synthetic cabinet impulse response remains CC0 1.0. The synthetic bundled
+NAM fixture's new pak edition updates its own redistribution notice to Apache
+2.0; previously published editions retain their original bytes and terms.
